@@ -408,7 +408,7 @@ a.lang__item:hover { opacity: 1; }
 }
 .case--triafly { --case-bg: linear-gradient(131deg, #0085ff 0%, #72899e 45%, #0085ff 100%); }
 .case--iht { --case-bg: linear-gradient(132deg, #c55081 0%, #8574d1 100%); }
-.case--eltex { --case-bg: linear-gradient(132deg, #5b44e8 0%, #6b6499 45%, rgba(60, 39, 199, 0.78) 100%); }
+.case--eltex { --case-bg: linear-gradient(132deg, #447de8 0%, #647699 45%, rgba(39, 95, 199, 0.78) 100%); }
 .case--bitazza { --case-bg: linear-gradient(132deg, #10ef88 0%, #577266 45%, #e03d4b 100%); }
 .case--pte { --case-bg: linear-gradient(132deg, #24386b 0%, #73744e 51.9%, #fff200 100%); }
 .case--top1bet { --case-bg: linear-gradient(132deg, #f6c600 0%, #818147 45.2%, #0c3d8d 100%); }
