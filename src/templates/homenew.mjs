@@ -3,7 +3,7 @@ import { nav, about, caseCard, footer, toTop } from './home.mjs';
 
 const ext = 'target="_blank" rel="noopener"';
 const heroCopy = {
-  ru: { title: 'Превращаю сложные продукты в', accent: 'понятные интерфейсы', experience: '12+ лет', cv: 'Резюме' },
+  ru: { title: 'Превращаю сложные продукты в', accent: 'понятные интерфейсы', experience: '12+ лет', cv: 'CV' },
   en: { title: 'I turn complex products into', accent: 'clear interfaces', experience: '12+ years', cv: 'CV' },
 };
 // Слова по отдельности: появляются друг за другом при загрузке
