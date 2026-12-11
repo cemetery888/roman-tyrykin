@@ -2,24 +2,32 @@ import { esc } from './layout.mjs';
 import { nav, about, caseCard, footer, toTop } from './home.mjs';
 
 const ext = 'target="_blank" rel="noopener"';
+const heroCopy = {
+  ru: { title: 'Превращаю сложные продукты в', accent: 'понятные интерфейсы', experience: '12+ лет', cv: 'Резюме' },
+  en: { title: 'I turn complex products into', accent: 'clear interfaces', experience: '12+ years', cv: 'CV' },
+};
 // Слова по отдельности: появляются друг за другом при загрузке
 const words = (text, from = 0) => text.split(' ').map((w, i) => `<span class="w" style="--i:${from + i}">${esc(w)}</span>`).join(' ');
 
 // Первый экран: крупный заголовок слева, видоискатель с фото справа
 function hero({ t, base, links }) {
-  const all = t.leadAccent.split(' ');
-  const half = Math.ceil(all.length / 2);
+  const copy = heroCopy[t.lang];
+  const accentIndex = copy.title.split(' ').length;
   return `<section class="hn-hero">
   <div class="hn-hero__stage">
     <div class="hn-hero__text">
-      <p class="hn-hero__kicker"><strong class="hn-hero__name">${esc(t.name.join(' '))}</strong> — ${esc(t.lead).replace(/(\d+) /g, "$1&nbsp;").replace(/ (с|with) /, ' <br class="hn-hero__br">$1 ')}</p>
+      <div class="hn-hero__kicker">
+        <p class="hn-hero__name">${esc(t.name.join(' '))}</p>
+        <p class="accent hn-hero__role">Senior Product Designer</p>
+      </div>
       <h1 class="hn-title">
-        <span class="hn-title__line">${words(all.slice(0, half).join(' '))}</span>
-        <span class="hn-title__line"><span class="accent hn-title__accent" style="--i:${half}">${esc(all.slice(half).join(' '))}</span></span>
+        ${words(copy.title)}
+        <span class="accent hn-title__accent" style="--i:${accentIndex}">${esc(copy.accent)}</span>
       </h1>
+      <p class="hn-hero__facts">${esc(copy.experience)} <span aria-hidden="true">·</span> B2B/B2C</p>
       <div class="hn-hero__actions">
         <a class="btn btn--filled" href="#contacts" data-scroll>${esc(t.contacts)}</a>
-        <a class="btn btn--outline" href="${links.cv[t.lang]}" ${ext}>${esc(t.cv)}</a>
+        <a class="btn btn--outline" href="${links.cv[t.lang]}" ${ext}>${esc(copy.cv)}</a>
       </div>
     </div>
     <div class="viewfinder" data-reveal data-viewfinder>

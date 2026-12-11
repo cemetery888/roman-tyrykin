@@ -10,15 +10,14 @@
   align-items: center;
   gap: var(--space-56);
 }
-.hn-hero__text { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-40); }
-.hn-hero__kicker { font-family: var(--font-sans); font-size: 26px; line-height: 34px; color: rgba(255, 255, 255, 0.8); }
-.hn-hero__name { font-weight: 700; }
-/* Перенос перед «с» / «with» на десктопе и планшете, на мобилке текст идёт сплошным */
-.hn-title { display: flex; flex-direction: column; font-size: min(96px, 11.3cqi); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+.hn-hero__text { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-24); }
+.hn-hero__kicker { display: grid; justify-items: start; gap: 4px; }
+.hn-hero__name, .hn-hero__facts { font-size: 20px; line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
+.hn-hero__role { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.hn-hero__facts { display: flex; align-items: baseline; gap: var(--space-16); }
+.hn-title { font-size: min(52px, 8.5cqi); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 .hn-title .accent { font-weight: inherit; }
-/* Всегда две строки: размер подстраивается под ширину колонки (самая длинная строка ~8.7em) */
-.hn-title__line { white-space: nowrap; }
-.hn-hero__actions { display: flex; gap: var(--space-16); margin-top: 20px; } /* отступ от заголовка 60px */
+.hn-hero__actions { display: flex; gap: var(--space-16); }
 .hn-main { padding-top: var(--section-gap); }
 .hn-hero .viewfinder { width: 100%; height: 560px; }
 
@@ -29,10 +28,11 @@
   background-image: linear-gradient(90deg, #bbcdfa 0%, #e9a0f8 25%, #f36e70 50%, #e9a0f8 75%, #bbcdfa 100%);
   background-size: 200% 100%;
 }
-.js .hn-hero__kicker, .js .hn-title .w, .js .hn-hero__actions { animation: rise-in 0.8s var(--ease) both; }
+.js .hn-hero__kicker, .js .hn-title .w, .js .hn-hero__facts, .js .hn-hero__actions { animation: rise-in 0.8s var(--ease) both; }
 .js .hn-hero__kicker { animation-delay: 0.1s; }
 .js .hn-title .w { animation-delay: calc(0.25s + var(--i) * 0.08s); }
 .js .hn-title__accent { animation: rise-in 0.8s var(--ease) both, gradient-flow 6s linear 1.4s infinite; animation-delay: calc(0.25s + var(--i) * 0.08s), 1.4s; }
+.js .hn-hero__facts { animation-delay: 0.8s; }
 .js .hn-hero__actions { animation-delay: 0.9s; }
 
 /* Кейсы: исходная сетка карточек, ряды прилипают наверху и накапливаются стопкой */
@@ -61,21 +61,21 @@
 .hn-jobs .job.is-lit .hn-dot { border-color: #e9a0f8; background: #e9a0f8; box-shadow: 0 0 0 6px rgba(233, 160, 248, 0.16), 0 0 18px rgba(233, 160, 248, 0.45); }
 
 @media (max-width: 1199px) {
-  .hn-hero__stage { padding-top: 140px; grid-template-columns: 1fr; gap: var(--space-56); }
-  .hn-title { font-size: min(8.6vw, 11.3cqi); }
+  .hn-hero__stage { padding-top: 140px; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+  .hn-title { font-size: min(48px, 8.5cqi); line-height: 1.2; }
   .hn-hero .viewfinder { height: 480px; }
-  .hn-hero__kicker { font-size: 24px; line-height: 32px; }
+  .hn-hero__name, .hn-hero__facts { font-size: 18px; }
+  .hn-hero__role { font-size: 20px; }
   .hn-stack__item { top: calc(40px + var(--i) * 20px); }
   .hn-jobs { --jobs-pad: var(--space-20); --dot-y: 50px; }
 }
 @media (max-width: 639px) {
-  .hn-hero__stage { padding-top: var(--page-top); }
+  .hn-hero__stage { padding-top: var(--page-top); gap: var(--space-24); }
   .hn-hero__text { gap: var(--space-16); }
-  .hn-hero__kicker { font-size: 18px; line-height: 24px; }
-  .hn-hero__br { display: none; }
-  .hn-hero__stage { gap: var(--space-40); }
-  .hn-title { font-size: 11.3cqi; }
-  .hn-hero__actions { gap: var(--space-12); margin-top: 20px; }
+  .hn-hero__name, .hn-hero__facts { font-size: 16px; }
+  .hn-hero__role { font-size: 18px; }
+  .hn-title { font-size: min(32px, 9.35cqi); line-height: 1.3; }
+  .hn-hero__actions { gap: var(--space-12); }
   .hn-hero .viewfinder { height: 400px; }
   .hn-stack__item { top: calc(16px + var(--i) * 12px); }
   .hn-jobs { --jobs-pad: var(--space-16); --dot-y: 34px; }
