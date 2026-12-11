@@ -391,8 +391,6 @@ a.lang__item:hover { opacity: 1; }
   border-radius: var(--radius-8);
 }
 .case__media img, .case__phones img { width: 100%; height: 100%; object-fit: cover; }
-.case--iht .case__media { background: #684df0; }
-.case--iht .case__media img { object-fit: contain; }
 .case__phones { display: flex; gap: var(--space-20); height: 320px; }
 .case__phones img { width: auto; flex: none; aspect-ratio: 9 / 20.7; border-radius: var(--radius-8); }
 .case--pte .case__phones img { aspect-ratio: 9 / 20; }
@@ -409,7 +407,7 @@ a.lang__item:hover { opacity: 1; }
   line-height: 1.45;
 }
 .case--triafly { --case-bg: linear-gradient(131deg, #0085ff 0%, #72899e 45%, #0085ff 100%); }
-.case--iht { --case-bg: linear-gradient(132deg, #c55081 0%, #8574d1 100%); }
+.case--iht { --case-bg: linear-gradient(131.06deg, #c55081 0%, #8574d1 100%); }
 .case--eltex { --case-bg: linear-gradient(132deg, #447de8 0%, #647699 45%, rgba(39, 95, 199, 0.78) 100%); }
 .case--bitazza { --case-bg: linear-gradient(132deg, #10ef88 0%, #577266 45%, #e03d4b 100%); }
 .case--pte { --case-bg: linear-gradient(132deg, #24386b 0%, #73744e 51.9%, #fff200 100%); }
